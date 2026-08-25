@@ -1,12 +1,12 @@
 interface LaserPapmetrsProps {
-  diametrFiber: number;
-  colimatorLens: number;
-  focusLens: number;
-  BPPparam: number;
-  focus: number;
-  powerLaser: number;
-  speedLaser: number;
-  metalThickness: number;
+  diametrFiber: number | undefined;
+  colimatorLens: number | undefined;
+  focusLens: number | undefined;
+  BPPparam: number | undefined;
+  focus: number | undefined;
+  powerLaser: number | undefined;
+  speedLaser: number | undefined;
+  metalThickness: number | undefined;
 }
 
 const LaserCalculator = ({
@@ -20,20 +20,21 @@ const LaserCalculator = ({
   metalThickness,
 }: LaserPapmetrsProps) => {
   const diametrLaserInFocus =
-    diametrFiber * (focusLens / colimatorLens) * (1 / 10) ** 3;
-  const diametrRayOnlens = (4 * BPPparam * colimatorLens) / diametrFiber;
+    diametrFiber! * (focusLens! / colimatorLens!) * (1 / 10) ** 3;
+  const diametrRayOnlens = (4 * BPPparam! * colimatorLens!) / diametrFiber!;
   const dencityPowerOnLens =
-    (4 * powerLaser * 1000) / (3.14 * diametrRayOnlens ** 2);
-  const stretchingLength = (500 * diametrLaserInFocus ** 2) / BPPparam;
+    (4 * powerLaser! * 1000) / (3.14 * diametrRayOnlens! ** 2);
+  const stretchingLength = (500 * diametrLaserInFocus! ** 2) / BPPparam!;
   const diametrRayInSurface =
-    diametrLaserInFocus * Math.sqrt(1 + (focus / (stretchingLength / 2)) ** 2);
+    diametrLaserInFocus! *
+    Math.sqrt(1 + (focus! / (stretchingLength! / 2)) ** 2);
   const diametrLaserInRoot =
-    diametrLaserInFocus *
-    Math.sqrt(1 + ((metalThickness - focus) / (stretchingLength / 2)) ** 2);
+    diametrLaserInFocus! *
+    Math.sqrt(1 + ((metalThickness! - focus!) / (stretchingLength! / 2)) ** 2);
   const dencityPowerOnSurface =
-    ((4 * powerLaser) / (3.14 * diametrRayInSurface ** 2)) * 100;
+    ((4 * powerLaser!) / (3.14 * diametrRayInSurface! ** 2)) * 100;
 
-  const specificEnergy = (powerLaser * 1000) / speedLaser;
+  const specificEnergy = (powerLaser! * 1000) / speedLaser!;
 
   return (
     <>

@@ -1,12 +1,12 @@
 interface InputFieldsProps {
-  diametrFiber: number;
-  BPPparam: number;
-  colimatorLens: number;
-  focusLens: number;
-  focus: number;
-  powerLaser: number;
-  speedLaser: number;
-  metalThickness: number;
+  diametrFiber: number | undefined;
+  BPPparam: number | undefined;
+  colimatorLens: number | undefined;
+  focusLens: number | undefined;
+  focus: number | undefined;
+  powerLaser: number | undefined;
+  speedLaser: number | undefined;
+  metalThickness: number | undefined;
 
   handleChangeDiametrFiber: (
     event: React.ChangeEvent<HTMLInputElement>,
