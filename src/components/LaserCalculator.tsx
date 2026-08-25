@@ -1,20 +1,18 @@
 interface LaserPapmetrsProps {
-  diametrFiber?: number;
-  colimatorLens?: number;
-  focusLens?: number;
-  waveLaser?: number;
-  BPPparam?: number;
-  focus?: number;
-  powerLaser?: number;
-  speedLaser?: number;
-  metalThickness?: number;
+  diametrFiber: number;
+  colimatorLens: number;
+  focusLens: number;
+  BPPparam: number;
+  focus: number;
+  powerLaser: number;
+  speedLaser: number;
+  metalThickness: number;
 }
 
 const LaserCalculator = ({
   diametrFiber,
   colimatorLens,
   focusLens,
-  waveLaser,
   BPPparam,
   focus,
   powerLaser,

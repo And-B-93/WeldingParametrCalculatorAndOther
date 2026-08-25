@@ -5,7 +5,6 @@ import InputFields from "./components/InputFields";
 import LaserCalculator from "./components/LaserCalculator";
 
 function App() {
-  const [waveLaser, setWavelaser] = useState<number>(1.07);
   const [diametrFiber, setDiametrFiber] = useState<number>(100);
   const [BPPparam, setBPPparam] = useState<number>(3.1);
   const [colimatorLens, setColimatorLens] = useState<number>(120);
@@ -15,39 +14,45 @@ function App() {
   const [speedLaser, setSpeedLaser] = useState<number>(100);
   const [metalThickness, setMetallThickness] = useState<number>(10);
 
-  const handleChangeWaveLaser = (event) => {
-    setWavelaser(Number(event.target.value));
-  };
-
-  const handleChangeDiametrFiber = (event) => {
+  const handleChangeDiametrFiber = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     setDiametrFiber(Number(event.target.value));
   };
 
-  const handleChangeBPPLaser = (event) => {
+  const handleChangeBPPLaser = (event: React.ChangeEvent<HTMLInputElement>) => {
     setBPPparam(Number(event.target.value));
   };
 
-  const handleChangeCollimatorLens = (event) => {
+  const handleChangeCollimatorLens = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     setColimatorLens(Number(event.target.value));
   };
 
-  const handleChangeFocusLens = (event) => {
+  const handleChangeFocusLens = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     setFocuslens(Number(event.target.value));
   };
 
-  const handleChangeFocus = (event) => {
+  const handleChangeFocus = (event: React.ChangeEvent<HTMLInputElement>) => {
     setFocus(Number(event.target.value));
   };
 
-  const handleChangePowerLaser = (event) => {
+  const handleChangePowerLaser = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     setPowerLaser(Number(event.target.value));
   };
 
-  const handleChangeSpeedWave = (event) => {
+  const handleChangeSpeedWave = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     setSpeedLaser(Number(event.target.value));
   };
 
-  const handleMetalThickness = (event) => {
+  const handleMetalThickness = (event: React.ChangeEvent<HTMLInputElement>) => {
     setMetallThickness(Number(event.target.value));
   };
 
@@ -55,7 +60,6 @@ function App() {
     <>
       <h1>Расчет оптической системы</h1>
       <InputFields
-        waveLaser={waveLaser}
         diametrFiber={diametrFiber}
         BPPparam={BPPparam}
         colimatorLens={colimatorLens}
@@ -63,7 +67,7 @@ function App() {
         focus={focus}
         powerLaser={powerLaser}
         speedLaser={speedLaser}
-        handleChangeWaveLaser={handleChangeWaveLaser}
+        metalThickness={metalThickness}
         handleChangeDiametrFiber={handleChangeDiametrFiber}
         handleChangeBPPLaser={handleChangeBPPLaser}
         handleChangeCollimatorLens={handleChangeCollimatorLens}
@@ -75,7 +79,6 @@ function App() {
       />
       <hr />
       <LaserCalculator
-        waveLaser={waveLaser}
         diametrFiber={diametrFiber}
         BPPparam={BPPparam}
         colimatorLens={colimatorLens}

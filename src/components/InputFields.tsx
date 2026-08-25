@@ -1,5 +1,4 @@
 interface InputFieldsProps {
-  waveLaser: number;
   diametrFiber: number;
   BPPparam: number;
   colimatorLens: number;
@@ -8,19 +7,22 @@ interface InputFieldsProps {
   powerLaser: number;
   speedLaser: number;
   metalThickness: number;
-  handleChangeWaveLaser: () => void;
-  handleChangeDiametrFiber: () => void;
-  handleChangeBPPLaser: () => void;
-  handleChangeCollimatorLens: () => void;
-  handleChangeFocusLens: () => void;
-  handleChangeFocus: () => void;
-  handleChangePowerLaser: () => void;
-  handleChangeSpeedWave: () => void;
-  handleMetalThickness: () => void;
+
+  handleChangeDiametrFiber: (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => void;
+  handleChangeBPPLaser: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  handleChangeCollimatorLens: (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => void;
+  handleChangeFocusLens: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  handleChangeFocus: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  handleChangePowerLaser: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  handleChangeSpeedWave: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  handleMetalThickness: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const InputFields = ({
-  waveLaser,
   diametrFiber,
   BPPparam,
   colimatorLens,
@@ -29,7 +31,6 @@ const InputFields = ({
   powerLaser,
   speedLaser,
   metalThickness,
-  handleChangeWaveLaser,
   handleChangeDiametrFiber,
   handleChangeBPPLaser,
   handleChangeCollimatorLens,
@@ -41,16 +42,6 @@ const InputFields = ({
 }: InputFieldsProps) => {
   return (
     <>
-      <label htmlFor="">
-        {"Длина волны лазера: "}
-        <input
-          type="number"
-          placeholder="Длина волны лазера"
-          value={waveLaser}
-          onChange={handleChangeWaveLaser}
-        />
-        {" мкм"}
-      </label>
       <label htmlFor="">
         {"Диаметр волокна: "}
         <input
