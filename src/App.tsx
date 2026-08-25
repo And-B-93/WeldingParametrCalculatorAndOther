@@ -5,14 +5,14 @@ import InputFields from "./components/InputFields";
 import LaserCalculator from "./components/LaserCalculator";
 
 function App() {
-  const [diametrFiber, setDiametrFiber] = useState<number>(100);
-  const [BPPparam, setBPPparam] = useState<number>(3.1);
-  const [colimatorLens, setColimatorLens] = useState<number>(120);
-  const [focusLens, setFocuslens] = useState<number>(420);
-  const [focus, setFocus] = useState<number>(30);
-  const [powerLaser, setPowerLaser] = useState<number>(10);
-  const [speedLaser, setSpeedLaser] = useState<number>(100);
-  const [metalThickness, setMetallThickness] = useState<number>(10);
+  const [diametrFiber, setDiametrFiber] = useState<number>();
+  const [BPPparam, setBPPparam] = useState<number>();
+  const [colimatorLens, setColimatorLens] = useState<number>();
+  const [focusLens, setFocuslens] = useState<number>();
+  const [focus, setFocus] = useState<number>();
+  const [powerLaser, setPowerLaser] = useState<number>();
+  const [speedLaser, setSpeedLaser] = useState<number>();
+  const [metalThickness, setMetallThickness] = useState<number>();
 
   const handleChangeDiametrFiber = (
     event: React.ChangeEvent<HTMLInputElement>,
