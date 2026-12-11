@@ -82,10 +82,10 @@ export function calculateOptics(input: OpticsInput) {
   const rayleighRangeMm = (focusDiameterMm / 2) ** 2 / bppMmRad;
   if ([focusDiameterMm, lensDiameterMm, rayleighRangeMm].some((x) => !Number.isFinite(x) || x <= 0)) return null;
 
-  // Поверхность — ноль; положительное направление идёт вглубь детали.
+  // Положительное смещение — над поверхностью, отрицательное — вглубь детали.
   // Это оптическая оценка по модели распространения, не расчёт ширины шва.
-  const surfaceDiameterMm = beamDiameterAt(focusDiameterMm, -focusDepthMm, rayleighRangeMm);
-  const rootDiameterMm = beamDiameterAt(focusDiameterMm, thicknessMm - focusDepthMm, rayleighRangeMm);
+  const surfaceDiameterMm = beamDiameterAt(focusDiameterMm, focusDepthMm, rayleighRangeMm);
+  const rootDiameterMm = beamDiameterAt(focusDiameterMm, thicknessMm + focusDepthMm, rayleighRangeMm);
   const result = {
     focusDiameterMm, lensDiameterMm, rayleighRangeMm, surfaceDiameterMm, rootDiameterMm,
     lensPowerDensityWPerCm2: averagePowerDensityWPerCm2(powerKw, lensDiameterMm),

@@ -11,7 +11,7 @@ const fields: { name: OpticsField; label: string; unit: string; min?: number }[]
   { name: "bppMmMrad", label: "BPP лазера", unit: "мм·мрад", min: 0 },
   { name: "collimatorFocalLengthMm", label: "Фокусное расстояние коллиматора", unit: "мм", min: 0 },
   { name: "focusingFocalLengthMm", label: "Фокусное расстояние фокусирующей линзы", unit: "мм", min: 0 },
-  { name: "focusDepthMm", label: "Положение фокуса относительно поверхности (плюс в глубину)", unit: "мм" },
+  { name: "focusDepthMm", label: "Положение фокуса (+ над поверхностью, − под ней)", unit: "мм" },
   { name: "powerKw", label: "Мощность лазерного луча", unit: "кВт", min: 0 },
   { name: "speedMmPerSecond", label: "Скорость сварки", unit: "мм/с", min: 0 },
   { name: "thicknessMm", label: "Толщина металла", unit: "мм", min: 0 },
