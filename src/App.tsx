@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from "react";
 import "./App.css";
 import InputFields from "./components/InputFields";
 import LaserCalculator from "./components/LaserCalculator";
+import OrbitalWelding from "./components/orbitalWelding/OrbitalWelding";
 import {
   type OpticsField,
   type OpticsForm,
@@ -61,6 +62,7 @@ export default function App() {
   const path = useSyncExternalStore(subscribeToRoute, getRoute);
   const active = modules.find((module) => module.path === path) ?? modules[0];
   const isOptics = active.path === "/optics";
+  const isOrbital = active.path === "/orbital-welding";
 
   return (
     <>
@@ -82,7 +84,10 @@ export default function App() {
         <section hidden={!isOptics}>
           <OpticsModule />
         </section>
-        {!isOptics && (
+        <section hidden={!isOrbital}>
+          <OrbitalWelding />
+        </section>
+        {!isOptics && !isOrbital && (
           <section className="welding-placeholder">
             {active.path !== "/" && <h1>{active.label}</h1>}
             <p>
