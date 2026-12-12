@@ -201,3 +201,13 @@
     margin-inline: auto;
   }
 }
+
+.welding-nav__icon[data-icon="steel"] {
+  background: #d7a52f;
+}
+.welding-nav__icon[data-icon="wobbler"] {
+  background: #a76ce4;
+}
+.welding-nav__icon[data-icon="kuka"] {
+  background: #de638b;
+}

@@ -11,9 +11,12 @@ import {
 
 const modules = [
   { path: "/", label: "Главная", icon: "home" },
+  { path: "/steel-weldability", label: "Свариваемость стали", icon: "steel" },
   { path: "/optics", label: "Оптика", icon: "optics" },
-  { path: "/arc-welding", label: "Дуговая сварка", icon: "arc" },
+  { path: "/wobbler-motion", label: "Движение wobbler", icon: "wobbler" },
   { path: "/orbital-welding", label: "Орбитальная сварка", icon: "orbital" },
+  { path: "/kuka-positioner", label: "Позиционер KUKA", icon: "kuka" },
+  { path: "/arc-welding", label: "Дуговая сварка", icon: "arc" },
 ] as const;
 
 function subscribeToRoute(onChange: () => void) {
