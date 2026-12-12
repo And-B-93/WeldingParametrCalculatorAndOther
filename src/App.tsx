@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import "./App.css";
 import InputFields from "./components/InputFields";
 import LaserCalculator from "./components/LaserCalculator";
@@ -10,10 +10,10 @@ import {
 } from "./utils/calculatorForlaserOptics";
 
 const modules = [
-  { path: "/", label: "Главная" },
-  { path: "/optics", label: "Расчёт оптической системы" },
-  { path: "/arc-welding", label: "Расчёт параметров дуговой сварки" },
-  { path: "/orbital-welding", label: "Расчёт орбитальной сварки" },
+  { path: "/", label: "Главная", icon: "home" },
+  { path: "/optics", label: "Оптика", icon: "optics" },
+  { path: "/arc-welding", label: "Дуговая сварка", icon: "arc" },
+  { path: "/orbital-welding", label: "Орбитальная сварка", icon: "orbital" },
 ] as const;
 
 function subscribeToRoute(onChange: () => void) {
@@ -45,16 +45,13 @@ function OpticsModule() {
   };
 
   return (
-    <>
+    <div className="orbital-module">
       <h1>Расчёт оптической системы</h1>
-      <InputFields form={form} errors={errors} onChange={handleChange} />
-      <hr />
-      {input ? (
+      <div className="orbital-layout">
+        <InputFields form={form} errors={errors} onChange={handleChange} />
         <LaserCalculator input={input} />
-      ) : (
-        <p role="status">Введите корректные значения, чтобы увидеть расчёт.</p>
-      )}
-    </>
+      </div>
+    </div>
   );
 }
 
@@ -63,23 +60,58 @@ export default function App() {
   const active = modules.find((module) => module.path === path) ?? modules[0];
   const isOptics = active.path === "/optics";
   const isOrbital = active.path === "/orbital-welding";
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  function closeMenu() {
+    if (!menuOpen) return;
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  }
 
   return (
-    <>
+    <div className="welding-shell">
       <header className="welding-header">
-        <p className="welding-header__title">Калькуляторы сварки</p>
-        <nav className="welding-nav" aria-label="Модули расчёта">
-          {modules.map((module) => (
-            <a
-              key={module.path}
-              href={"#" + module.path}
-              aria-current={module.path === active.path ? "page" : undefined}
-            >
-              {module.label}
-            </a>
-          ))}
-        </nav>
+        <p className="welding-header__title">
+          Расчеты сварочных процессов и оборудования
+        </p>
+        <button
+          type="button"
+          className="welding-menu-toggle"
+          ref={menuButton}
+          aria-expanded={menuOpen}
+          aria-controls="welding-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          Меню
+        </button>
       </header>
+      <nav
+        id="welding-nav"
+        className="welding-nav"
+        data-open={menuOpen}
+        aria-label="Модули расчёта"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") closeMenu();
+        }}
+      >
+        {modules.map((module) => (
+          <a
+            key={module.path}
+            href={"#" + module.path}
+            aria-label={module.label}
+            aria-current={module.path === active.path ? "page" : undefined}
+            onClick={closeMenu}
+          >
+            <span
+              className="welding-nav__icon"
+              data-icon={module.icon}
+              aria-hidden="true"
+            />
+            <span className="welding-nav__label">{module.label}</span>
+          </a>
+        ))}
+      </nav>
       <main className="welding-main">
         <section hidden={!isOptics}>
           <OpticsModule />
@@ -98,6 +130,6 @@ export default function App() {
           </section>
         )}
       </main>
-    </>
+    </div>
   );
 }
