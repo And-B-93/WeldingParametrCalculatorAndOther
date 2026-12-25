@@ -1,0 +1,94 @@
+.steel-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.9rem 0;
+}
+
+.steel-fields .orbital-input-row {
+    grid-template-columns: minmax(0, 1fr) 1rem;
+    gap: 0.35rem;
+}
+
+.steel-fields label {
+    font-size: 0.86rem;
+}
+
+.steel-fields .orbital-error {
+    font-size: 0.8rem;
+}
+
+.steel-equivalents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.steel-results {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.steel-tag {
+    margin-bottom: 0.25rem;
+    font-size: 0.78rem;
+}
+
+.steel-number {
+    color: var(--text-h);
+    font-size: 1.25rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.steel-ranges {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.83rem;
+}
+
+.steel-ranges li {
+    display: grid;
+    grid-template-columns: minmax(5.3rem, max-content) minmax(0, 1fr);
+    gap: 0.4rem;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+}
+
+.steel-ranges li[aria-current="true"] {
+    border-color: var(--accent-border);
+    background: var(--accent-bg);
+    color: var(--text-h);
+    font-weight: 650;
+}
+
+.steel-hcs-note {
+    margin-top: 0.65rem;
+}
+
+.steel-hcs-limits {
+    margin: 0.3rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.83rem;
+}
+
+.steel-note {
+    margin-top: 1rem;
+    text-align: left;
+}
+
+@media (max-width: 1050px) and (min-width: 761px) {
+    .steel-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 460px) {
+    .steel-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
